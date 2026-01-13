@@ -1,0 +1,422 @@
+/* =========================
+   GOOGLE FONTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =========================
+   ROOT COLORS
+========================= */
+:root {
+  --primary: #7c3aed;
+  --secondary: #ec4899;
+  --accent: #22d3ee;
+  --dark-bg: #020617;
+  --dark-card: #0b0f19;
+  --light-bg: #fdfcff;
+  --glass: rgba(255,255,255,0.15);
+
+  --mint: #34f5c5;
+  --electric: #6366f1;
+  --shadow-glow: 0 0 35px rgba(99,102,241,0.6);
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  background: linear-gradient(120deg, #fdfcff, #f3f0ff);
+  color: #333;
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 9px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(80, 22, 181, 0.7);
+  backdrop-filter: blur(14px);
+  z-index: 100;
+  animation: slideDown 1s ease;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: #fff;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+nav a {
+  color: #fff;
+  margin-left: 28px;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 50%;
+  bottom: -6px;
+  background: var(--accent);
+  transition: 0.4s;
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+/* =========================
+   DARK MODE BUTTON
+========================= */
+#dark-mode-toggle {
+  margin-left: 25px;
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+#dark-mode-toggle:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  height: 100vh;
+  position: relative;
+}
+
+.hero video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0.3), rgba(0,0,0,0.85));
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  z-index: 1;
+  animation: fadeUp 1.5s ease;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 4s infinite alternate;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  max-width: 650px;
+  opacity: 0.9;
+}
+
+.hero-content button {
+  margin-top: 35px;
+  padding: 15px 45px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  color: #000;
+  border: none;
+  border-radius: 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(236,72,153,0.6);
+  transition: 0.4s;
+}
+
+.hero-content button:hover {
+  transform: scale(1.08);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+  padding: 110px 70px;
+  text-align: center;
+  animation: fadeUp 1.2s ease;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section.light {
+  background: linear-gradient(120deg, #f5f3ff, #fff);
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 60px;
+}
+
+.card {
+  width: 300px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-15px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 18px;
+  color: var(--secondary);
+}
+
+.card p {
+  padding: 0 18px 22px;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   GALLERY
+========================= */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 18px;
+  transition: 0.4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+/* =========================
+   FORM
+========================= */
+form {
+  max-width: 520px;
+  margin: auto;
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  padding: 40px;
+  border-radius: 24px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 14px 0;
+  border: none;
+  border-radius: 14px;
+  outline: none;
+}
+
+form button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+/* ===== Modern Footer Style ===== */
+footer {
+  background: linear-gradient(135deg, #300147, #220456); /* green gradient */
+  color: #f0f0f0; /* bright text */
+  padding: 20px 15px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+/* Footer text */
+footer p {
+  margin: 0 0 15px;
+}
+
+/* Footer links */
+footer a {
+  color: #ffd700; /* golden links */
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Optional social icons */
+footer .social-icons {
+  margin-top: 15px;
+}
+
+footer .social-icons a {
+  display: inline-block;
+  margin: 0 10px;
+  font-size: 20px;
+  color: #ffd700;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+footer .social-icons a:hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark {
+  background: radial-gradient(circle at top, #020617, #000);
+  color: #e5e7eb;
+}
+
+body.dark header {
+  background: rgba(2,6,23,0.8);
+}
+
+body.dark nav a {
+  color: #e5e7eb;
+}
+
+body.dark .section.light {
+  background: linear-gradient(120deg, #020617, #0b0f19);
+}
+
+body.dark .card {
+  background: rgba(255,255,255,0.05);
+  box-shadow: var(--shadow-glow);
+}
+
+body.dark footer {
+  background: #000;
+}
+
+body.dark #dark-mode-toggle {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-80px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmer {
+  from { letter-spacing: 1px; }
+  to { letter-spacing: 4px; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .section {
+    padding: 80px 30px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
